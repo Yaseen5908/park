@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Crop Advisory</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 50px; text-align: center; }
+    input, textarea { width: 80%; padding: 10px; margin: 10px 0; }
+    button { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; }
+    #answer { margin-top: 20px; padding: 20px; background: white; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h1>Smart Crop Advisory System</h1>
+<textarea id="question" rows="4" placeholder="Ask about crops, pests, fertilizers..."></textarea><br>
+<button onclick="getAdvisory()">Get Advisory</button>
+
+<div id="answer">Your advisory will appear here.</div>
+
+<script>
+async function getAdvisory() {
+    const question = document.getElementById("question").value;
+    const answerDiv = document.getElementById("answer");
+    answerDiv.innerHTML = "Fetching advice...";
+
+    try {
+        const response = await fetch("http://localhost:5000/api/advisory", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
+        });
+
+        const data = await response.json();
+        answerDiv.innerHTML = data.answer;
+    } catch (error) {
+        console.error(error);
+        answerDiv.innerHTML = "Error fetching advisory. Check console.";
+    }
+}
+</script>
+</body>
+</html>
